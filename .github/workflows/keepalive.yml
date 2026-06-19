@@ -1,0 +1,17 @@
+name: Supabase 定时保活心跳
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  push:
+    branches: [ main ]
+
+jobs:
+  ping_task:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 访问Supabase健康接口保活
+        uses: fjogeleit/http-request-action@v1
+        with:
+          url: "https://nmonbdaabnwzjjdwvwvx.supabase.co/rest/v1/health"
+          headers: '{"apikey":"${{ secrets.SUPABASE_ANON_KEY }}"}'
+          timeout: 10000
