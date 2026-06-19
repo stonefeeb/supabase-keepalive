@@ -9,10 +9,11 @@ jobs:
   ping_task:
     runs-on: ubuntu-latest
     steps:
-      - name: 访问Supabase健康接口保活
+      - name: 访问Supabase Ping接口保活
         uses: fjogeleit/http-request-action@v1
         with:
-          url: "https://nmonbdaabnwzjjdwvwvx.supabase.co/rest/v1/health"
-          # 关键修改：headers → customHeaders
+          # 修正为正确ping地址
+          url: "https://nmonbdaabnwzjjdwvwvx.supabase.co/ping"
+          # 插件参数必须用 customHeaders
           customHeaders: '{"apikey":"${{ secrets.SUPABASE_ANON_KEY }}"}'
           timeout: 10000
